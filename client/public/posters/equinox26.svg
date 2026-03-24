@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#15062e"/>
+      <stop offset="55%" stop-color="#2a0f58"/>
+      <stop offset="100%" stop-color="#3f136f"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#ff79d0" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#ff79d0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#shine)"/>
+
+  <text x="800" y="110" text-anchor="middle" fill="#ffd9f5" font-size="36" font-family="Arial" font-weight="700">DEBUGGERS' CLUB</text>
+  <text x="800" y="180" text-anchor="middle" fill="#ffffff" font-size="86" font-family="Arial" font-weight="800">EQUINOX '26</text>
+
+  <g font-family="Arial" fill="#ffe3ff">
+    <rect x="110" y="260" width="330" height="170" rx="16" fill="rgba(0,0,0,0.35)" stroke="rgba(255,255,255,0.3)"/>
+    <text x="275" y="310" text-anchor="middle" font-size="38" font-weight="700">MURDER</text>
+    <text x="275" y="348" text-anchor="middle" font-size="38" font-weight="700">MYSTERY</text>
+
+    <rect x="470" y="260" width="330" height="170" rx="16" fill="rgba(0,0,0,0.35)" stroke="rgba(255,255,255,0.3)"/>
+    <text x="635" y="320" text-anchor="middle" font-size="38" font-weight="700">AI AUCTION WAR</text>
+
+    <rect x="830" y="260" width="330" height="170" rx="16" fill="rgba(0,0,0,0.35)" stroke="rgba(255,255,255,0.3)"/>
+    <text x="995" y="320" text-anchor="middle" font-size="38" font-weight="700">CODING BLACKJACK</text>
+
+    <rect x="1190" y="260" width="300" height="170" rx="16" fill="rgba(0,0,0,0.35)" stroke="rgba(255,255,255,0.3)"/>
+    <text x="1340" y="320" text-anchor="middle" font-size="38" font-weight="700">TREASURE HUNT</text>
+
+    <rect x="250" y="480" width="340" height="170" rx="16" fill="rgba(0,0,0,0.35)" stroke="rgba(255,255,255,0.3)"/>
+    <text x="420" y="540" text-anchor="middle" font-size="38" font-weight="700">PROJECT COMPET'N</text>
+
+    <rect x="620" y="480" width="340" height="170" rx="16" fill="rgba(0,0,0,0.35)" stroke="rgba(255,255,255,0.3)"/>
+    <text x="790" y="540" text-anchor="middle" font-size="38" font-weight="700">WEB3 WORKSHOP</text>
+
+    <rect x="990" y="480" width="320" height="170" rx="16" fill="rgba(0,0,0,0.35)" stroke="rgba(255,255,255,0.3)"/>
+    <text x="1150" y="540" text-anchor="middle" font-size="38" font-weight="700">CODEPRIX 1.0</text>
+  </g>
+
+  <text x="800" y="740" text-anchor="middle" fill="#ffb6ea" font-size="64" font-family="Arial" font-weight="800">REGISTRATIONS OPEN!</text>
+  <text x="800" y="800" text-anchor="middle" fill="#f8ecff" font-size="34" font-family="Arial">27th &amp; 28th March, 2026 | 2nd Floor, Computer Dept.</text>
+</svg>

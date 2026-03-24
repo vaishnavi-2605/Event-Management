@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#150b3a"/>
+      <stop offset="55%" stop-color="#1d1066"/>
+      <stop offset="100%" stop-color="#2a157f"/>
+    </linearGradient>
+    <radialGradient id="orb" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#8c7bff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#8c7bff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="800" cy="450" r="340" fill="url(#orb)"/>
+
+  <rect x="70" y="70" width="1460" height="760" rx="24" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+
+  <text x="800" y="170" text-anchor="middle" fill="#f4f7ff" font-family="Arial, sans-serif" font-size="46" font-weight="700">IGNITION HACKVERSE</text>
+  <text x="800" y="215" text-anchor="middle" fill="#cfd9ff" font-family="Arial, sans-serif" font-size="26">National Level Hackathon</text>
+
+  <rect x="240" y="285" width="500" height="180" rx="18" fill="rgba(0,0,0,0.34)" stroke="rgba(255,255,255,0.25)"/>
+  <text x="490" y="345" text-anchor="middle" fill="#f7f9ff" font-family="Arial, sans-serif" font-size="40" font-weight="700">ROUND 1</text>
+  <text x="490" y="390" text-anchor="middle" fill="#d9e2ff" font-family="Arial, sans-serif" font-size="34">IDEATHON</text>
+
+  <rect x="860" y="285" width="500" height="180" rx="18" fill="rgba(0,0,0,0.34)" stroke="rgba(255,255,255,0.25)"/>
+  <text x="1110" y="345" text-anchor="middle" fill="#f7f9ff" font-family="Arial, sans-serif" font-size="40" font-weight="700">ROUND 2</text>
+  <text x="1110" y="390" text-anchor="middle" fill="#d9e2ff" font-family="Arial, sans-serif" font-size="34">HACKATHON</text>
+
+  <text x="800" y="560" text-anchor="middle" fill="#ffd6ff" font-family="Arial, sans-serif" font-size="56" font-weight="800">PRIZE POOL 1.8L</text>
+  <text x="800" y="615" text-anchor="middle" fill="#d7e0ff" font-family="Arial, sans-serif" font-size="30">APRIL 3 - APRIL 4, 2026</text>
+
+  <text x="800" y="700" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="34" font-weight="700">TEAM SIZE 2-4 | 4 TRACKS | FOOD &amp; ACCOMMODATION</text>
+  <text x="800" y="755" text-anchor="middle" fill="#cfd9ff" font-family="Arial, sans-serif" font-size="24">Poster Placeholder - Replace with your final design image anytime</text>
+</svg>
