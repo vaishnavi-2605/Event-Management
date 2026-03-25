@@ -15,12 +15,6 @@ const MONTH_MAP = {
   dec: 11, december: 11
 };
 
-export function generateRegistrationId(event) {
-  const stamp = Date.now().toString().slice(-6);
-  const random = Math.floor(Math.random() * 900 + 100);
-  return `TF-${event.eventId.split("-")[0].toUpperCase()}-${stamp}${random}`;
-}
-
 export function qrImageUrl(data, size = 220) {
   return `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&data=${encodeURIComponent(data)}`;
 }
@@ -185,8 +179,8 @@ export function openPrintPassWindow(passData) {
         <p><strong>Department:</strong> ${passData.department}</p>
         <p><strong>Event Time:</strong> ${passData.time}</p>
         <p><strong>Event Address:</strong> ${passData.address}</p>
-        <p><strong>Guide Name:</strong> ${passData.guide}</p>
-        <p><strong>Guide Phone:</strong> ${passData.guidePhone || "N/A"}</p>
+        <p><strong>Coordinator:</strong> ${passData.guide}</p>
+        <p><strong>Coordinator Phone:</strong> ${passData.guidePhone || "N/A"}</p>
       </div>
       <script>
         window.onload = function () { window.print(); };

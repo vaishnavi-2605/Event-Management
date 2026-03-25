@@ -8,6 +8,5 @@ export const DEPARTMENT_OPTIONS = [
   "Civil Engineering",
   "Instrumentation Engineering",
   "MBA",
-  "MCA",
   "Other"
 ];

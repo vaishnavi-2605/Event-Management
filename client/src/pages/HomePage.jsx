@@ -36,12 +36,17 @@ function HomePage() {
     const formData = new FormData(form);
     const name = String(formData.get("name") || "").trim();
     const email = String(formData.get("email") || "").trim();
-    const phone = String(formData.get("phone") || "").trim();
+    const phone = String(formData.get("phone") || "").replace(/\D/g, "").trim();
     const subject = String(formData.get("subject") || "").trim();
     const message = String(formData.get("message") || "").trim();
 
     if (!name || !email || !subject || !message) {
       setContactAlert("Please fill all fields before sending.");
+      return;
+    }
+
+    if (phone.length > 10) {
+      setContactAlert("Phone number must not exceed 10 digits.");
       return;
     }
 
@@ -208,7 +213,16 @@ function HomePage() {
             </label>
             <label>
               Phone (optional)
-              <input name="phone" type="tel" placeholder="Your phone number (optional)" />
+              <input
+                name="phone"
+                type="tel"
+                placeholder="Your phone number (optional)"
+                inputMode="numeric"
+                maxLength={10}
+                onChange={(e) => {
+                  e.currentTarget.value = e.currentTarget.value.replace(/\D/g, "").slice(0, 10);
+                }}
+              />
             </label>
             <label>
               Subject

@@ -57,8 +57,30 @@ function isRegistrationClosed(timeText) {
   return new Date() >= cutoff;
 }
 
+function getRegistrationPrefix(event, subEvent) {
+  const source = String(subEvent?.title || event?.title || event?.eventId || "GEN");
+  const words = source.toUpperCase().match(/[A-Z0-9]+/g) || [];
+  const joined = words.join("");
+  return (words.length > 1 ? words.map((word) => word[0]).join("") : joined.slice(0, 4))
+    .slice(0, 4)
+    .padEnd(2, joined[0] || "G");
+}
+
+async function createSequentialRegistrationId(event, subEvent) {
+  const prefix = getRegistrationPrefix(event, subEvent);
+
+  for (let attempt = 0; attempt < 20; attempt += 1) {
+    const serial = 1000 + await Registration.countDocuments({ eventId: String(event.eventId || "").trim() }) + attempt;
+    const registrationId = `${prefix}-${serial}`;
+    const exists = await Registration.exists({ registrationId });
+    if (!exists) return registrationId;
+  }
+
+  throw new Error("Could not generate a unique registration ID.");
+}
+
 function validateRegistration(body) {
-  const required = ["registrationId", "fullName", "email", "eventId", "studentDepartment", "studentYear"];
+  const required = ["fullName", "email", "eventId", "studentDepartment", "studentYear"];
   const missing = required.filter((key) => !String(body?.[key] || "").trim());
   if (missing.length) return `Missing required fields: ${missing.join(", ")}.`;
 
@@ -114,8 +136,11 @@ router.post("/", async (req, res) => {
       return res.status(409).json({ error: "You have already registered for this event with this email." });
     }
 
+    const registrationId = await createSequentialRegistrationId(event, selectedSubEvent);
+
     const registration = await Registration.create({
       ...req.body,
+      registrationId,
       normalizedEmail
     });
 

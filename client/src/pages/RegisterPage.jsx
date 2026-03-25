@@ -5,7 +5,6 @@ import { DEPARTMENT_OPTIONS } from "../data/departments";
 import {
   UPI_ID,
   eventPosterData,
-  generateRegistrationId,
   isRegistrationClosed,
   openPrintPassWindow,
   registrationCloseDate,
@@ -296,7 +295,6 @@ function RegisterPage() {
     }
 
     const registration = {
-      registrationId: generateRegistrationId(event),
       fullName: form.fullName.trim(),
       studentDepartment: form.studentDepartment.trim(),
       studentYear: form.studentYear.trim(),
@@ -317,11 +315,12 @@ function RegisterPage() {
 
     try {
       setLoading(true);
-      await createRegistration(registration);
-      localStorage.setItem("techfestLatestRegId", registration.registrationId);
-      setSavedRegistration(registration);
+      const response = await createRegistration(registration);
+      const saved = response.registration || registration;
+      localStorage.setItem("techfestLatestRegId", saved.registrationId);
+      setSavedRegistration(saved);
       setCurrentStep(3);
-      setAlert({ type: "success", text: `Registered successfully. Your ID is ${registration.registrationId}.` });
+      setAlert({ type: "success", text: `Registered successfully. Your ID is ${saved.registrationId}.` });
     } catch (error) {
       setAlert({ type: "error", text: error.message || "Registration failed." });
     } finally {
@@ -507,7 +506,6 @@ function RegisterPage() {
                       <option value="Second Year">Second Year</option>
                       <option value="Third Year">Third Year</option>
                       <option value="Final Year">Final Year</option>
-                      <option value="Postgraduate">Postgraduate</option>
                     </select>
                   </label>
                   <label>
@@ -633,10 +631,10 @@ function RegisterPage() {
                         <strong>Event:</strong> {savedRegistration.eventName}
                       </p>
                       <p>
-                        <strong>Guide:</strong> {savedRegistration.guide}
+                        <strong>Coordinator:</strong> {savedRegistration.guide}
                       </p>
                       <p>
-                        <strong>Guide Phone:</strong> {savedRegistration.guidePhone || "N/A"}
+                        <strong>Coordinator Phone:</strong> {savedRegistration.guidePhone || "N/A"}
                       </p>
                       <div className="form-actions">
                         <Link className="btn btn-ghost" to={`/events/${event.eventId}`}>

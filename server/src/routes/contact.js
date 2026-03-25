@@ -21,6 +21,10 @@ router.post("/", async (req, res) => {
       return res.status(400).json({ error: "Please enter a valid email address." });
     }
 
+    if (trimmedPhone && trimmedPhone.length > 10) {
+      return res.status(400).json({ error: "Phone number must not exceed 10 digits." });
+    }
+
     await ContactMessage.create({
       name: trimmedName,
       email: trimmedEmail,
